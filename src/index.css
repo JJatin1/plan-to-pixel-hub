@@ -175,6 +175,23 @@
     66% { transform: translate(-20px, 30px) scale(0.95); }
   }
 
+  /* Slow rotating conic aurora */
+  .aurora-spin { animation: aurora-spin 28s linear infinite; }
+  @keyframes aurora-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Vertical scanning beam */
+  .scan-beam {
+    background: linear-gradient(180deg, transparent 0%, hsl(var(--primary-glow) / 0.6) 48%, hsl(var(--primary) / 0.6) 52%, transparent 100%);
+    animation: scan 9s ease-in-out infinite;
+  }
+  @keyframes scan {
+    0%, 100% { transform: translateY(-30%); }
+    50% { transform: translateY(10%); }
+  }
+
   /* Marquee text mask */
   .edge-fade {
     mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);

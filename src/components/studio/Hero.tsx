@@ -5,7 +5,7 @@ import { Magnetic } from "./Magnetic";
 const SplitText = ({ text, delay = 0, className = "" }: { text: string; delay?: number; className?: string }) => (
   <span className={className} aria-label={text}>
     {text.split(" ").map((word, wi) => (
-      <span key={wi} className="inline-block overflow-hidden align-bottom mr-[0.25em] last:mr-0">
+      <span key={wi} className="inline-block overflow-hidden pb-[0.15em] -mb-[0.15em] mr-[0.25em] last:mr-0 align-bottom">
         <span className="inline-block">
           {word.split("").map((ch, ci) => (
             <motion.span
@@ -63,10 +63,20 @@ export const Hero = () => {
     >
       {/* Aurora blobs */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="blob bg-primary/40 h-[520px] w-[520px] -top-40 -left-32" />
-        <div className="blob bg-primary-glow/30 h-[420px] w-[420px] top-1/3 -right-20" style={{ animationDelay: "-5s" }} />
-        <div className="blob bg-primary/20 h-[360px] w-[360px] bottom-0 left-1/3" style={{ animationDelay: "-9s" }} />
+        <div className="blob bg-primary/50 h-[640px] w-[640px] -top-48 -left-40" />
+        <div className="blob bg-primary-glow/40 h-[520px] w-[520px] top-1/4 -right-24" style={{ animationDelay: "-5s" }} />
+        <div className="blob bg-primary/25 h-[420px] w-[420px] bottom-[-80px] left-1/3" style={{ animationDelay: "-9s" }} />
+        <div className="blob bg-primary-glow/20 h-[300px] w-[300px] top-1/2 left-1/2 -translate-x-1/2" style={{ animationDelay: "-12s" }} />
       </div>
+
+      {/* Animated conic shimmer */}
+      <div className="absolute inset-0 opacity-30 mix-blend-screen pointer-events-none aurora-spin"
+        style={{
+          backgroundImage:
+            "conic-gradient(from 0deg at 50% 50%, transparent 0deg, hsl(var(--primary) / 0.25) 60deg, transparent 120deg, hsl(var(--primary-glow) / 0.2) 220deg, transparent 320deg)",
+          filter: "blur(60px)",
+        }}
+      />
 
       {/* Subtle grid */}
       <div
@@ -75,10 +85,14 @@ export const Hero = () => {
           backgroundImage:
             "linear-gradient(hsl(var(--ink-foreground)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--ink-foreground)) 1px, transparent 1px)",
           backgroundSize: "80px 80px",
+          maskImage: "radial-gradient(ellipse at center, black 30%, transparent 75%)",
         }}
       />
 
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-ink/30 to-ink" />
+      {/* Scanning beam */}
+      <div className="absolute inset-x-0 top-0 h-[140%] pointer-events-none scan-beam opacity-[0.07]" />
+
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-ink/20 to-ink" />
 
       {/* Top status bar */}
       <motion.div
