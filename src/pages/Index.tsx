@@ -7,13 +7,15 @@ import { Work } from "@/components/studio/Work";
 import { Approach } from "@/components/studio/Approach";
 import { Contact } from "@/components/studio/Contact";
 import { Footer } from "@/components/studio/Footer";
+import { Cursor } from "@/components/studio/Cursor";
+import { ScrollProgress } from "@/components/studio/ScrollProgress";
 import { useReveal } from "@/hooks/useReveal";
 
 const Index = () => {
   useReveal();
 
   useEffect(() => {
-    document.title = "Meridian Studio — Scalable Design & Web Architecture";
+    document.title = "Meridian Studio — Design & Engineering for Ambitious Brands";
     const setMeta = (name: string, content: string) => {
       let el = document.querySelector(`meta[name="${name}"]`) as HTMLMetaElement | null;
       if (!el) {
@@ -25,7 +27,7 @@ const Index = () => {
     };
     setMeta(
       "description",
-      "Premium design & web development studio for global brands. Scalable identity systems, digital flagships, and engineering — from founders to enterprise."
+      "Independent design & engineering studio building brand systems, digital flagships, and moving identities for ambitious teams worldwide."
     );
     let canon = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canon) {
@@ -38,6 +40,8 @@ const Index = () => {
 
   return (
     <main className="min-h-screen bg-background text-foreground">
+      <Cursor />
+      <ScrollProgress />
       <Nav />
       <Hero />
       <Marquee />
