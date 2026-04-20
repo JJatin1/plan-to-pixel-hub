@@ -44,8 +44,8 @@ const Index = () => {
       <ScrollProgress />
       <Nav />
       <Hero />
-      <Marquee />
       <Services />
+      <Marquee />
       <Work />
       <Approach />
       <Contact />
