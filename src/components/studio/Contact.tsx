@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
+import { Magnetic } from "./Magnetic";
 
 export const Contact = () => {
   const { toast } = useToast();
@@ -19,92 +21,105 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="bg-ink text-ink-foreground grain relative overflow-hidden py-28 md:py-40">
-      <div className="container grid md:grid-cols-12 gap-16">
-        <div className="md:col-span-5 reveal">
-          <div className="text-xs uppercase tracking-[0.2em] text-ink-foreground/60 mb-4">
-            ◆ Begin a project
-          </div>
-          <h2 className="font-display text-4xl md:text-6xl leading-[1] tracking-tight text-balance mb-8">
-            Tell us what you're <em className="text-primary-glow not-italic">building</em>.
-          </h2>
-          <p className="text-ink-foreground/70 text-lg max-w-md mb-12">
-            Share a few details and we'll match you with the right team and tier. We respond
-            to every qualified inquiry within one business day.
-          </p>
-          <div className="space-y-4 text-sm text-ink-foreground/70">
-            <div>
-              <div className="text-ink-foreground/50 text-xs uppercase tracking-[0.2em] mb-1">Studio</div>
-              hello@meridian.studio
-            </div>
-            <div>
-              <div className="text-ink-foreground/50 text-xs uppercase tracking-[0.2em] mb-1">Press</div>
-              press@meridian.studio
-            </div>
-          </div>
-        </div>
+    <section id="contact" className="relative bg-ink text-ink-foreground grain overflow-hidden py-28 md:py-44">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="blob bg-primary/30 h-[500px] w-[500px] -bottom-32 -right-20" />
+        <div className="blob bg-primary-glow/20 h-[360px] w-[360px] top-10 -left-20" style={{ animationDelay: "-7s" }} />
+      </div>
 
-        <form
-          onSubmit={onSubmit}
-          className="md:col-span-7 reveal space-y-6 bg-ink-foreground/[0.03] border border-ink-foreground/10 rounded-2xl p-8 md:p-10"
+      <div className="container relative">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.9 }}
+          className="max-w-5xl mb-20"
         >
-          <div className="grid md:grid-cols-2 gap-6">
-            <Field label="Full name" name="name" required />
-            <Field label="Corporate email" name="email" type="email" required />
+          <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] text-ink-foreground/50 mb-6">
+            <span className="h-px w-10 bg-primary" />
+            (005) — Begin a project
           </div>
-          <div className="grid md:grid-cols-2 gap-6">
-            <Select label="Company size" name="size" options={["Individual", "Startup (1–20)", "SMB (21–200)", "Enterprise (200+)"]} />
-            <Select label="Budget range" name="budget" options={["< $10k", "$10k – $50k", "$50k – $150k", "$150k+"]} />
+          <h2 className="font-display text-6xl md:text-8xl lg:text-[9rem] leading-[0.88] tracking-[-0.03em] text-balance">
+            Let's make <span className="italic font-light text-primary">something</span> people remember.
+          </h2>
+        </motion.div>
+
+        <div className="grid md:grid-cols-12 gap-16">
+          <div className="md:col-span-4 space-y-10">
+            <p className="text-ink-foreground/70 text-lg max-w-md">
+              Share a few details and we'll match you with the right team and tier. We respond to every qualified inquiry within one business day.
+            </p>
+            <div className="space-y-6 text-sm">
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-ink-foreground/40 mb-2">Studio</div>
+                <a href="mailto:hello@meridian.studio" className="text-ink-foreground hover:text-primary transition-colors">hello@meridian.studio</a>
+              </div>
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-ink-foreground/40 mb-2">Press</div>
+                <a href="mailto:press@meridian.studio" className="text-ink-foreground hover:text-primary transition-colors">press@meridian.studio</a>
+              </div>
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-ink-foreground/40 mb-2">Studio</div>
+                Stockholm · 59.33°N / 18.07°E
+              </div>
+            </div>
           </div>
-          <div>
-            <label className="block text-xs uppercase tracking-[0.2em] text-ink-foreground/60 mb-2">
-              Project description
-            </label>
-            <textarea
-              name="description"
-              rows={5}
-              required
-              placeholder="What are you building, and what does success look like?"
-              className="w-full rounded-md bg-ink-foreground/5 border border-ink-foreground/15 px-4 py-3 text-ink-foreground placeholder:text-ink-foreground/30 focus:outline-none focus:border-primary-glow transition-colors duration-300"
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={submitting}
-            className="group inline-flex items-center gap-3 rounded-full bg-primary text-primary-foreground px-7 py-3.5 text-sm font-medium shadow-glow hover:bg-primary-glow transition-all duration-500 disabled:opacity-60"
-          >
-            {submitting ? "Sending…" : "Send inquiry"}
-            <span className="transition-transform duration-500 group-hover:translate-x-1">→</span>
-          </button>
-        </form>
+
+          <form onSubmit={onSubmit} className="md:col-span-8 space-y-2">
+            <div className="grid md:grid-cols-2 gap-x-10 gap-y-2">
+              <Field label="Full name" name="name" required />
+              <Field label="Corporate email" name="email" type="email" required />
+            </div>
+            <div className="grid md:grid-cols-2 gap-x-10 gap-y-2">
+              <Select label="Company size" name="size" options={["Individual", "Startup (1–20)", "SMB (21–200)", "Enterprise (200+)"]} />
+              <Select label="Budget range" name="budget" options={["< $10k", "$10k – $50k", "$50k – $150k", "$150k+"]} />
+            </div>
+            <div className="float-field pt-4">
+              <textarea
+                name="description"
+                rows={4}
+                required
+                placeholder=" "
+                id="desc"
+              />
+              <label htmlFor="desc">What are you building?</label>
+            </div>
+
+            <div className="pt-10">
+              <Magnetic strength={0.3}>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  data-cursor="Send"
+                  className="group relative inline-flex h-44 w-44 items-center justify-center rounded-full bg-primary text-primary-foreground overflow-hidden disabled:opacity-60"
+                >
+                  <span className="absolute inset-0 bg-gradient-flame opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                  <span className="relative font-mono text-[11px] uppercase tracking-[0.2em] text-center leading-tight">
+                    {submitting ? "Sending…" : <>Send<br />inquiry<span className="block mt-2 text-xl">→</span></>}
+                  </span>
+                </button>
+              </Magnetic>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
   );
 };
 
 const Field = ({ label, name, type = "text", required }: { label: string; name: string; type?: string; required?: boolean }) => (
-  <div>
-    <label className="block text-xs uppercase tracking-[0.2em] text-ink-foreground/60 mb-2">{label}</label>
-    <input
-      name={name}
-      type={type}
-      required={required}
-      className="w-full rounded-md bg-ink-foreground/5 border border-ink-foreground/15 px-4 py-3 text-ink-foreground placeholder:text-ink-foreground/30 focus:outline-none focus:border-primary-glow transition-colors duration-300"
-    />
+  <div className="float-field pt-4">
+    <input id={name} name={name} type={type} required={required} placeholder=" " />
+    <label htmlFor={name}>{label}</label>
   </div>
 );
 
 const Select = ({ label, name, options }: { label: string; name: string; options: string[] }) => (
-  <div>
-    <label className="block text-xs uppercase tracking-[0.2em] text-ink-foreground/60 mb-2">{label}</label>
-    <select
-      name={name}
-      required
-      defaultValue=""
-      className="w-full rounded-md bg-ink-foreground/5 border border-ink-foreground/15 px-4 py-3 text-ink-foreground focus:outline-none focus:border-primary-glow transition-colors duration-300"
-    >
-      <option value="" disabled>Select…</option>
-      {options.map((o) => <option key={o} value={o} className="bg-ink">{o}</option>)}
+  <div className="float-field pt-4">
+    <select id={name} name={name} required defaultValue="">
+      <option value="" disabled></option>
+      {options.map((o) => <option key={o} value={o} className="bg-ink text-ink-foreground">{o}</option>)}
     </select>
+    <label htmlFor={name}>{label}</label>
   </div>
 );
