@@ -5,7 +5,7 @@ import { Magnetic } from "./Magnetic";
 const SplitText = ({ text, delay = 0, className = "" }: { text: string; delay?: number; className?: string }) => (
   <span className={className} aria-label={text}>
     {text.split(" ").map((word, wi) => (
-      <span key={wi} className="inline-block overflow-hidden align-bottom mr-[0.25em] last:mr-0">
+      <span key={wi} className="inline-block overflow-hidden pb-[0.15em] -mb-[0.15em] mr-[0.25em] last:mr-0 align-bottom">
         <span className="inline-block">
           {word.split("").map((ch, ci) => (
             <motion.span
